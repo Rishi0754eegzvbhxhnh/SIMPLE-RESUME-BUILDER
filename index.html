@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">📄</div>
+            <div>Resume<span>Building</span></div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" onclick="togglePreview()">👁 Preview</button>
+            <button class="btn btn-success" onclick="downloadPDF()">⬇ Download PDF</button>
+        </div>
+    </header>
+
+    <div class="app">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('editor',this)">✏️ Editor</div>
+                <div class="tab" onclick="switchTab('templates',this)">🎨 Templates</div>
+            </div>
+
+            <!-- Templates Tab -->
+            <div id="tab-templates" style="display:none; padding:10px 8px 16px;">
+                <div class="template-grid">
+                    <div class="tpl-card active" onclick="setTemplate('modern',this)" title="Modern">
+                        <div class="tpl-thumb tpl-modern">
+                            <div class="tpl-thumb-bar bar1"></div>
+                            <div class="tpl-thumb-bar bar2"></div>
+                            <div class="tpl-thumb-bar bar3"></div>
+                            <div class="tpl-thumb-bar bar4"></div>
+                            <div class="tpl-thumb-bar bar5"></div>
+                            <div class="tpl-thumb-bar bar6"></div>
+                            <div class="tpl-thumb-bar bar7"></div>
+                        </div>
+                        <div class="tpl-name">Modern</div>
+                    </div>
+                    <div class="tpl-card" onclick="setTemplate('classic',this)" title="Classic">
+                        <div class="tpl-thumb tpl-classic">
+                            <div class="tpl-thumb-bar bar1"></div>
+                            <div class="tpl-thumb-bar bar2"></div>
+                            <div class="tpl-thumb-bar bar3"></div>
+                            <div class="tpl-thumb-bar bar4"></div>
+                            <div class="tpl-thumb-bar bar5"></div>
+                            <div class="tpl-thumb-bar bar6"></div>
+                            <div class="tpl-thumb-bar bar7"></div>
+                        </div>
+                        <div class="tpl-name">Classic</div>
+                    </div>
+                    <div class="tpl-card" onclick="setTemplate('creative',this)" title="Creative">
+                        <div class="tpl-thumb tpl-creative">
+                            <div class="side">
+                                <div class="sb"></div>
+                                <div class="sb" style="width:60%"></div>
+                                <div class="sb" style="width:80%;margin-top:6px"></div>
+                                <div class="sb" style="width:70%"></div>
+                            </div>
+                            <div class="main">
+                                <div class="mbt"></div>
+                                <div class="mb" style="width:60%;margin-top:3px"></div>
+                                <div class="mb" style="margin-top:6px"></div>
+                                <div class="mb" style="width:80%"></div>
+                            </div>
+                        </div>
+                        <div class="tpl-name">Creative</div>
+                    </div>
+                    <div class="tpl-card" onclick="setTemplate('minimal',this)" title="Minimal">
+                        <div class="tpl-thumb tpl-minimal">
+                            <div class="tpl-thumb-bar bar1"></div>
+                            <div class="tpl-thumb-bar bar2"></div>
+                            <div class="tpl-thumb-bar bar3"></div>
+                            <div class="tpl-thumb-bar bar4"></div>
+                            <div class="tpl-thumb-bar bar5"></div>
+                            <div class="tpl-thumb-bar bar6"></div>
+                            <div class="tpl-thumb-bar bar7"></div>
+                        </div>
+                        <div class="tpl-name">Minimal</div>
+                    </div>
+                    <div class="tpl-card" onclick="setTemplate('elegant',this)" title="Elegant">
+                        <div class="tpl-thumb tpl-elegant">
+                            <div class="tpl-thumb-bar bar1"></div>
+                            <div class="tpl-thumb-bar bar2"></div>
+                            <div class="tpl-thumb-bar bar3"></div>
+                            <div class="tpl-thumb-bar bar4"></div>
+                            <div class="tpl-thumb-bar bar5"></div>
+                            <div class="tpl-thumb-bar bar6"></div>
+                            <div class="tpl-thumb-bar bar7"></div>
+                        </div>
+                        <div class="tpl-name">Elegant</div>
+                    </div>
+                    <div class="tpl-card" onclick="setTemplate('tech',this)" title="Tech">
+                        <div class="tpl-thumb tpl-tech">
+                            <div class="tpl-thumb-bar bar1"></div>
+                            <div class="tpl-thumb-bar bar2"></div>
+                            <div class="tpl-thumb-bar bar3"></div>
+                            <div class="tpl-thumb-bar bar4"></div>
+                            <div class="tpl-thumb-bar bar5"></div>
+                            <div class="tpl-thumb-bar bar6"></div>
+                            <div class="tpl-thumb-bar bar7"></div>
+                        </div>
+                        <div class="tpl-name">Tech</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor Tab -->
+            <div id="tab-editor">
+                <!-- Personal -->
+                <div class="form-section">
+                    <div class="section-header" onclick="toggle(this)">
+                        <div class="section-title">
+                            <div class="section-icon" style="background:rgba(108,99,255,.15)">👤</div>Personal Info
+                        </div>
+                        <span class="chevron">▼</span>
+                    </div>
+                    <div class="section-body open">
+                        <div class="field-row">
+                            <div class="field"><label>First Name</label><input id="firstName" placeholder="John"
+                                    oninput="update()"></div>
+                            <div class="field"><label>Last Name</label><input id="lastName" placeholder="Doe"
+                                    oninput="update()"></div>
+                        </div>
+                        <div class="field"><label>Job Title</label><input id="jobTitle"
+                                placeholder="Senior Software Engineer" oninput="update()"></div>
+                        <div class="field-row">
+                            <div class="field"><label>Email</label><input id="email" placeholder="john@example.com"
+                                    oninput="update()"></div>
+                            <div class="field"><label>Phone</label><input id="phone" placeholder="+1 555 0100"
+                                    oninput="update()"></div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field"><label>Location</label><input id="location" placeholder="New York, NY"
+                                    oninput="update()"></div>
+                            <div class="field"><label>Website</label><input id="website"
+                                    placeholder="linkedin.com/in/johndoe" oninput="update()"></div>
+                        </div>
+                        <div class="field"><label>Summary</label><textarea id="summary"
+                                placeholder="A brief professional summary..." oninput="update()"></textarea></div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-section">
+                    <div class="section-header" onclick="toggle(this)">
+                        <div class="section-title">
+                            <div class="section-icon" style="background:rgba(255,101,132,.15)">💼</div>Experience
+                        </div>
+                        <span class="chevron">▶</span>
+                    </div>
+                    <div class="section-body" id="exp-list">
+                        <div id="experiences"></div>
+                        <button class="btn-add" onclick="addEntry('experience')">+ Add Experience</button>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section">
+                    <div class="section-header" onclick="toggle(this)">
+                        <div class="section-title">
+                            <div class="section-icon" style="background:rgba(78,204,163,.15)">🎓</div>Education
+                        </div>
+                        <span class="chevron">▶</span>
+                    </div>
+                    <div class="section-body" id="edu-list">
+                        <div id="education"></div>
+                        <button class="btn-add" onclick="addEntry('education')">+ Add Education</button>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <div class="section-header" onclick="toggle(this)">
+                        <div class="section-title">
+                            <div class="section-icon" style="background:rgba(255,200,50,.15)">⚡</div>Skills
+                        </div>
+                        <span class="chevron">▶</span>
+                    </div>
+                    <div class="section-body">
+                        <div class="skill-tags" id="skill-tags"></div>
+                        <div class="skill-input-row">
+                            <input id="skill-input" placeholder="e.g. JavaScript"
+                                onkeydown="if(event.key==='Enter')addSkill()">
+                            <button class="btn btn-primary" onclick="addSkill()" style="padding:9px 14px">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section">
+                    <div class="section-header" onclick="toggle(this)">
+                        <div class="section-title">
+                            <div class="section-icon" style="background:rgba(100,200,255,.15)">🚀</div>Projects
+                        </div>
+                        <span class="chevron">▶</span>
+                    </div>
+                    <div class="section-body">
+                        <div id="projects"></div>
+                        <button class="btn-add" onclick="addEntry('project')">+ Add Project</button>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="form-section">
+                    <div class="section-header" onclick="toggle(this)">
+                        <div class="section-title">
+                            <div class="section-icon" style="background:rgba(180,100,255,.15)">🌐</div>Languages
+                        </div>
+                        <span class="chevron">▶</span>
+                    </div>
+                    <div class="section-body">
+                        <div id="languages"></div>
+                        <button class="btn-add" onclick="addEntry('language')">+ Add Language</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview-area" id="preview-area">
+            <div class="preview-toolbar">
+                <span class="preview-label">Preview</span>
+                <button class="zoom-btn" onclick="zoom(-0.1)">−</button>
+                <button class="zoom-btn" onclick="zoom(0.1)">+</button>
+                <button class="zoom-btn" onclick="zoomFit()">⊡</button>
+            </div>
+            <div id="resume-preview"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
